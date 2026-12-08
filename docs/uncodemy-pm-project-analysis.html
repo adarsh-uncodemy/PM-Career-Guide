@@ -1,0 +1,626 @@
+<!doctype html>
+<html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Uncodemy PM Career Guide - Project Analysis</title>
+<style>
+:root{--bg:#fff;--fg:#16224a;--mut:#4a5578;--card:#eef4ff;--line:#dbe6fb;--acc:#1456e8;--code:#0f172a;--codefg:#e2e8f0}
+@media(prefers-color-scheme:dark){:root{--bg:#0e1424;--fg:#e6ebfa;--mut:#a3aed0;--card:#161e36;--line:#26314f;--acc:#6e9bff;--code:#070b16;--codefg:#dbe3f5}}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 system-ui,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--fg)}
+main{max-width:980px;margin:0 auto;padding:32px 20px 80px}h1{font-size:clamp(26px,4vw,38px);line-height:1.15;margin:0 0 6px}
+h2{margin:40px 0 12px;border-left:4px solid var(--acc);padding-left:12px}h3{margin:0;font-size:16px;font-family:ui-monospace,Consolas,monospace}
+p{color:var(--mut)}.sub{margin:0 0 20px}table{width:100%;border-collapse:collapse;font-size:14.5px;display:block;overflow-x:auto}
+th,td{text-align:left;padding:9px 12px;border:1px solid var(--line);vertical-align:top}th{background:var(--card)}
+code.i{background:var(--card);padding:1px 6px;border-radius:5px;font-size:13.5px}.tree,.toc{background:var(--card);border-radius:10px;padding:14px 18px}
+.toc ol{columns:2;margin:0;padding-left:22px}.toc a{color:var(--acc);text-decoration:none;font-family:ui-monospace,Consolas,monospace;font-size:13px}
+.tree pre{margin:0;white-space:pre;overflow-x:auto;font-size:13px;color:var(--fg)}
+.file{margin:22px 0;border:1px solid var(--line);border-radius:10px;overflow:hidden}.fh{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 14px;background:var(--card)}
+.fh p{margin:2px 0 0;font-size:13px}button{background:var(--acc);color:#fff;border:0;border-radius:8px;padding:6px 14px;font:inherit;font-size:13px;cursor:pointer}
+pre{margin:0;background:var(--code);color:var(--codefg);padding:14px;overflow:auto;max-height:520px;font:12.5px/1.5 ui-monospace,Consolas,monospace}
+ul.l li{margin:4px 0;color:var(--mut)}@media(max-width:640px){.toc ol{columns:1}}
+</style></head><body><main>
+<h1>Uncodemy PM Career Guide - Project Analysis</h1>
+<p class="sub">MERN stack SEO content hub: guide page + 5 blogs + Course Enquiry form (MongoDB).</p>
+
+<h2>1. Project overview</h2>
+<p>Ye ek full-stack MERN project hai. React (Vite) frontend ek "Project Management Certificate vs Degree" career guide page, blog list/search, single blog page aur ek Course Enquiry form dikhata hai. Express + Mongoose backend content serve karta hai aur enquiries MongoDB mein save karta hai. Pehli baar server start hone par guide aur blogs automatically seed ho jaate hain.</p>
+<table><tr><th>Part</th><th>Technology</th></tr>
+<tr><td>Frontend</td><td>React 18, Vite 5, react-router-dom 6, lucide-react, plain CSS (Poppins font)</td></tr>
+<tr><td>Backend</td><td>Node.js 18+, Express 4, Mongoose 8, cors, dotenv, nodemon (dev)</td></tr>
+<tr><td>Database</td><td>MongoDB (local ya Atlas), collections: blogs, guides, enquiries</td></tr>
+<tr><td>Dev tooling</td><td>concurrently (ek command se client + server)</td></tr></table>
+
+<h2>2. Folder structure</h2>
+<div class="tree"><pre>digital marketing/
+├── package.json            (install-all, dev, seed scripts)
+├── README.md
+├── server/
+│   ├── server.js           (Express API)
+│   ├── models.js           (Blog, Guide, Enquiry)
+│   ├── seed.js             (guide + 5 blogs data)
+│   ├── .env.example
+│   └── .gitignore
+└── client/
+    ├── index.html          (SEO meta + Poppins font)
+    ├── vite.config.js      (proxy /api -> localhost:5000)
+    ├── .env.example
+    └── src/
+        ├── main.jsx, App.jsx, api.js, config.js, styles.css
+        ├── components/  Layout.jsx, EnquiryForm.jsx
+        └── pages/       Home.jsx, Blogs.jsx, BlogPost.jsx</pre></div>
+
+<h2>3. How to run</h2>
+<table><tr><th>Step</th><th>Command</th></tr>
+<tr><td>Env files banao</td><td><code class="i">server/.env.example</code> ko <code class="i">server/.env</code> aur <code class="i">client/.env.example</code> ko <code class="i">client/.env</code> copy karo</td></tr>
+<tr><td>Install (sirf pehli baar)</td><td><code class="i">npm run install-all</code></td></tr>
+<tr><td>Start</td><td><code class="i">npm run dev</code> (site: localhost:5173, API: localhost:5000)</td></tr>
+<tr><td>Content reset</td><td><code class="i">npm run seed</code></td></tr></table>
+<p>Requirement: Node 18+ aur MongoDB chalta hua (local) ya <code class="i">MONGO_URI</code> mein Atlas link.</p>
+
+<h2>4. Environment variables</h2>
+<table><tr><th>Variable</th><th>File</th><th>Use</th></tr>
+<tr><td>PORT</td><td>server/.env</td><td>API port (default 5000)</td></tr>
+<tr><td>MONGO_URI</td><td>server/.env</td><td>MongoDB connection string (server.js, seed.js)</td></tr>
+<tr><td>AUTHOR_NAME</td><td>server/.env</td><td>Blog author ka naam (default "Student Name")</td></tr>
+<tr><td>ADMIN_KEY</td><td>server/.env</td><td>GET /api/enquiries ke liye x-admin-key header</td></tr>
+<tr><td>VITE_API_URL</td><td>client/.env</td><td>API base URL (default /api)</td></tr></table>
+
+<h2>5. API endpoints</h2>
+<table><tr><th>Method</th><th>Route</th><th>Kaam</th></tr>
+<tr><td>GET</td><td>/api/health</td><td>Health check</td></tr>
+<tr><td>GET</td><td>/api/guide</td><td>Guide page ka poora data</td></tr>
+<tr><td>GET</td><td>/api/blogs?q=</td><td>Blog list; q se title/excerpt/keywords search (regex escaped)</td></tr>
+<tr><td>GET</td><td>/api/blogs/:slug</td><td>Ek blog (404 agar nahi mila)</td></tr>
+<tr><td>POST</td><td>/api/enquiries</td><td>Enquiry save; name, email, 10-digit Indian phone (6-9 se start) aur course validate hota hai</td></tr>
+<tr><td>GET</td><td>/api/enquiries</td><td>Saved enquiries; sirf sahi x-admin-key header ke saath</td></tr></table>
+
+<h2>6. Frontend pages</h2>
+<table><tr><th>Route</th><th>Component</th><th>Content</th></tr>
+<tr><td>/</td><td>Home.jsx</td><td>Hero, introduction, comparison table, careers, salary guide, courses, related blogs, enquiry form</td></tr>
+<tr><td>/blogs</td><td>Blogs.jsx</td><td>Blog cards; <code class="i">?q=</code> se search</td></tr>
+<tr><td>/blog/:slug</td><td>BlogPost.jsx</td><td>Blog body, keyword chips, related course links, enquiry form</td></tr>
+<tr><td>*</td><td>App.jsx</td><td>Unknown route par / par redirect</td></tr></table>
+
+<h2>7. Observations / improvements</h2>
+<ul class="l">
+<li><b>Good:</b> input validation server par hai, regex search escape hota hai, SEO title/meta/keywords har page par update hote hain, .env gitignore mein hai.</li>
+<li><code class="i">config.js</code> mein <code class="i">pgmp</code> aur <code class="i">scrum</code> links abhi sirf home URL (https://uncodemy.com/) par hain; exact course URLs daalne chahiye.</li>
+<li><code class="i">GET /api/guide</code> agar DB mein guide na ho to <code class="i">null</code> return karta hai; frontend tab "Loading..." par atak sakta hai.</li>
+<li>Enquiry endpoint par rate limiting ya spam protection nahi hai (production ke liye add karo).</li>
+<li><code class="i">cors()</code> sabke liye open hai; deploy karte waqt allowed origin limit karo.</li>
+<li><code class="i">ADMIN_KEY</code> ki default value <code class="i">change-this-key</code> production mein badal do.</li>
+<li><code class="i">.env.example</code> files mein Windows line ending (CRLF) hai; koi dikkat nahi, bas dhyan rahe.</li>
+<li>Client folder mein alag <code class="i">.gitignore</code> nahi hai; root par <code class="i">.gitignore</code> bana ke <code class="i">node_modules</code> aur <code class="i">.env</code> ignore karo.</li>
+</ul>
+
+<h2>8. Source code</h2>
+<div class="toc"><ol><li><a href="#f0">package.json</a></li><li><a href="#f1">server/package.json</a></li><li><a href="#f2">server/.env.example</a></li><li><a href="#f3">server/.gitignore</a></li><li><a href="#f4">server/models.js</a></li><li><a href="#f5">server/server.js</a></li><li><a href="#f6">server/seed.js</a></li><li><a href="#f7">client/package.json</a></li><li><a href="#f8">client/.env.example</a></li><li><a href="#f9">client/vite.config.js</a></li><li><a href="#f10">client/index.html</a></li><li><a href="#f11">client/src/main.jsx</a></li><li><a href="#f12">client/src/App.jsx</a></li><li><a href="#f13">client/src/api.js</a></li><li><a href="#f14">client/src/config.js</a></li><li><a href="#f15">client/src/components/Layout.jsx</a></li><li><a href="#f16">client/src/components/EnquiryForm.jsx</a></li><li><a href="#f17">client/src/pages/Home.jsx</a></li><li><a href="#f18">client/src/pages/Blogs.jsx</a></li><li><a href="#f19">client/src/pages/BlogPost.jsx</a></li><li><a href="#f20">client/src/styles.css</a></li></ol></div>
+<section class="file" id="f0"><div class="fh"><div><h3>package.json</h3><p>Root: scripts (install-all, dev, seed)</p></div><button onclick="cp(0)">Copy</button></div><pre><code id="c0">{
+  &quot;name&quot;: &quot;uncodemy-pm-career-guide&quot;,
+  &quot;private&quot;: true,
+  &quot;scripts&quot;: {
+    &quot;install-all&quot;: &quot;npm install &amp;&amp; npm install --prefix server &amp;&amp; npm install --prefix client&quot;,
+    &quot;dev&quot;: &quot;concurrently -n server,client -c blue,green \&quot;npm run dev --prefix server\&quot; \&quot;npm run dev --prefix client\&quot;&quot;,
+    &quot;seed&quot;: &quot;npm run seed --prefix server&quot;
+  },
+  &quot;devDependencies&quot;: { &quot;concurrently&quot;: &quot;^8.2.2&quot; }
+}
+</code></pre></section>
+<section class="file" id="f1"><div class="fh"><div><h3>server/package.json</h3><p>Server dependencies</p></div><button onclick="cp(1)">Copy</button></div><pre><code id="c1">{
+  &quot;name&quot;: &quot;pm-guide-server&quot;,
+  &quot;version&quot;: &quot;1.0.0&quot;,
+  &quot;main&quot;: &quot;server.js&quot;,
+  &quot;scripts&quot;: { &quot;start&quot;: &quot;node server.js&quot;, &quot;dev&quot;: &quot;nodemon server.js&quot;, &quot;seed&quot;: &quot;node seed.js&quot; },
+  &quot;dependencies&quot;: { &quot;cors&quot;: &quot;^2.8.5&quot;, &quot;dotenv&quot;: &quot;^16.4.5&quot;, &quot;express&quot;: &quot;^4.19.2&quot;, &quot;mongoose&quot;: &quot;^8.4.0&quot; },
+  &quot;devDependencies&quot;: { &quot;nodemon&quot;: &quot;^3.1.0&quot; }
+}
+</code></pre></section>
+<section class="file" id="f2"><div class="fh"><div><h3>server/.env.example</h3><p>Server env template</p></div><button onclick="cp(2)">Copy</button></div><pre><code id="c2">PORT=5000
+MONGO_URI=mongodb://127.0.0.1:27017/uncodemy-pm
+AUTHOR_NAME=Your Name
+ADMIN_KEY=change-this-secret-key
+</code></pre></section>
+<section class="file" id="f3"><div class="fh"><div><h3>server/.gitignore</h3><p>Server gitignore</p></div><button onclick="cp(3)">Copy</button></div><pre><code id="c3">node_modules
+.env
+</code></pre></section>
+<section class="file" id="f4"><div class="fh"><div><h3>server/models.js</h3><p>Mongoose models: Blog, Guide, Enquiry</p></div><button onclick="cp(4)">Copy</button></div><pre><code id="c4">const m = require(&#x27;mongoose&#x27;), S = m.Schema;
+module.exports = {
+  Blog: m.model(&#x27;Blog&#x27;, new S({ slug: { type: String, unique: true }, title: String, excerpt: String, emoji: String, keywords: [String], body: [String], mins: Number, order: Number })),
+  Guide: m.model(&#x27;Guide&#x27;, new S({}, { strict: false })),
+  Enquiry: m.model(&#x27;Enquiry&#x27;, new S({ name: String, email: String, phone: String, course: String }, { timestamps: true })),
+};
+</code></pre></section>
+<section class="file" id="f5"><div class="fh"><div><h3>server/server.js</h3><p>Express API server</p></div><button onclick="cp(5)">Copy</button></div><pre><code id="c5">require(&#x27;dotenv&#x27;).config();
+const express = require(&#x27;express&#x27;), cors = require(&#x27;cors&#x27;), mongoose = require(&#x27;mongoose&#x27;);
+const { Blog, Guide, Enquiry } = require(&#x27;./models&#x27;);
+const seed = require(&#x27;./seed&#x27;);
+
+const app = express();
+app.use(cors(), express.json());
+const AUTHOR = process.env.AUTHOR_NAME || &#x27;Student Name&#x27;;
+const wrap = (f) =&gt; (q, s, n) =&gt; f(q, s).catch(n);
+const str = (v) =&gt; String(v || &#x27;&#x27;).trim();
+
+app.get(&#x27;/api/health&#x27;, (q, s) =&gt; s.json({ ok: true }));
+app.get(&#x27;/api/guide&#x27;, wrap(async (q, s) =&gt; s.json(await Guide.findOne().lean())));
+
+app.get(&#x27;/api/blogs&#x27;, wrap(async (q, s) =&gt; {
+  const t = str(q.query.q), rx = new RegExp(t.replace(/[.*+?^${}()|[\]\\]/g, &#x27;\\$&amp;&#x27;), &#x27;i&#x27;);
+  const f = t ? { $or: [&#x27;title&#x27;, &#x27;excerpt&#x27;, &#x27;keywords&#x27;].map((k) =&gt; ({ [k]: rx })) } : {};
+  s.json((await Blog.find(f).sort(&#x27;order&#x27;).select(&#x27;-body&#x27;).lean()).map((b) =&gt; ({ ...b, author: AUTHOR })));
+}));
+
+app.get(&#x27;/api/blogs/:slug&#x27;, wrap(async (q, s) =&gt; {
+  const b = await Blog.findOne({ slug: str(q.params.slug) }).lean();
+  b ? s.json({ ...b, author: AUTHOR }) : s.status(404).json({ message: &#x27;Blog not found&#x27; });
+}));
+
+app.post(&#x27;/api/enquiries&#x27;, wrap(async (q, s) =&gt; {
+  const name = str(q.body.name), email = str(q.body.email).toLowerCase(), course = str(q.body.course);
+  let phone = str(q.body.phone).replace(/\D/g, &#x27;&#x27;);
+  if (phone.length === 12 &amp;&amp; phone.startsWith(&#x27;91&#x27;)) phone = phone.slice(2);
+  if (name.length &lt; 2) return s.status(400).json({ message: &#x27;Please enter your name&#x27; });
+  if (!/^\S+@\S+\.\S+$/.test(email)) return s.status(400).json({ message: &#x27;Please enter a valid email&#x27; });
+  if (!/^[6-9]\d{9}$/.test(phone)) return s.status(400).json({ message: &#x27;Please enter a valid 10-digit phone number&#x27; });
+  if (!course) return s.status(400).json({ message: &#x27;Please select a course&#x27; });
+  await Enquiry.create({ name, email, phone, course });
+  s.status(201).json({ message: &#x27;Thank you! Our team will contact you soon.&#x27; });
+}));
+
+// view saved enquiries: send header  x-admin-key: &lt;ADMIN_KEY from .env&gt;
+app.get(&#x27;/api/enquiries&#x27;, wrap(async (q, s) =&gt; {
+  if (!process.env.ADMIN_KEY || q.get(&#x27;x-admin-key&#x27;) !== process.env.ADMIN_KEY) return s.status(401).json({ message: &#x27;Admin key required&#x27; });
+  s.json(await Enquiry.find().sort(&#x27;-createdAt&#x27;).lean());
+}));
+
+app.use((q, s) =&gt; s.status(404).json({ message: &#x27;Not found&#x27; }));
+app.use((e, q, s, n) =&gt; { console.error(e); s.status(500).json({ message: &#x27;Server error&#x27; }); });
+
+mongoose.connect(process.env.MONGO_URI).then(async () =&gt; {
+  console.log(&#x27;MongoDB connected&#x27;);
+  if (!(await Blog.estimatedDocumentCount())) await seed();
+  app.listen(process.env.PORT || 5000, () =&gt; console.log(&#x27;API on http://localhost:&#x27; + (process.env.PORT || 5000)));
+}).catch((e) =&gt; { console.error(&#x27;MongoDB error:&#x27;, e.message); process.exit(1); });
+</code></pre></section>
+<section class="file" id="f6"><div class="fh"><div><h3>server/seed.js</h3><p>Seed data: guide + 5 blogs</p></div><button onclick="cp(6)">Copy</button></div><pre><code id="c6">require(&#x27;dotenv&#x27;).config();
+const mongoose = require(&#x27;mongoose&#x27;);
+const { Blog, Guide } = require(&#x27;./models&#x27;);
+
+const guide = {
+  hero: { title: &#x27;Project Management Certificate vs Degree&#x27;, accent: &#x27;Career Guide&#x27;,
+    text: &#x27;Confused between a Project Management Certificate and a Degree? Discover the key differences, career opportunities, salary insights and the best courses to boost your career in project management.&#x27; },
+  intro: &quot;Project Management is one of the fastest-growing career fields across the world. Whether you choose a certificate or a degree, both can help you build a successful career. But which one is right for you? Let&#x27;s explore the difference in detail.&quot;,
+  comparison: [
+    { basis: &#x27;Fees&#x27;, icon: &#x27;coins&#x27;, cert: &#x27;₹20,000 – ₹1,00,000 (approx.)&#x27;, degree: &#x27;₹50,000 – ₹2,50,000 (approx.)&#x27; },
+    { basis: &#x27;Duration&#x27;, icon: &#x27;clock&#x27;, cert: &#x27;3 – 6 Months&#x27;, degree: &#x27;1 – 2 Years&#x27; },
+    { basis: &#x27;Focus&#x27;, icon: &#x27;target&#x27;, cert: &#x27;Specific Skills (e.g. PgMP, Scrum)&#x27;, degree: &#x27;In-Depth Knowledge&#x27; },
+    { basis: &#x27;Career Opportunities&#x27;, icon: &#x27;briefcase&#x27;, cert: &#x27;Better for Skill-Based Roles&#x27;, degree: &#x27;Wider Career Scope&#x27; },
+  ],
+  careers: [
+    { title: &#x27;Project Manager&#x27;, text: &#x27;Lead projects and drive business success.&#x27;, icon: &#x27;user&#x27; },
+    { title: &#x27;Scrum Master&#x27;, text: &#x27;Manage agile teams and improve delivery.&#x27;, icon: &#x27;gear&#x27; },
+    { title: &#x27;Program Manager&#x27;, text: &#x27;Oversee multiple projects and strategies.&#x27;, icon: &#x27;chart&#x27; },
+  ],
+  salary: { text: &#x27;Your earnings can grow significantly with the right skills and certification.&#x27;,
+    items: [[&#x27;Project Manager&#x27;, &#x27;₹8L – ₹20L PA&#x27;], [&#x27;Scrum Master&#x27;, &#x27;₹10L – ₹25L PA&#x27;], [&#x27;Program Manager&#x27;, &#x27;₹15L – ₹35L PA&#x27;]] },
+  courses: [
+    { badge: &#x27;Popular&#x27;, tone: &#x27;orange&#x27;, name: &#x27;PgMP Course&#x27;, desc: &#x27;Get certified in Program Management with PgMP Training.&#x27;, logo: &#x27;PgMP&#x27;, link: &#x27;pgmp&#x27; },
+    { badge: &#x27;Trending&#x27;, tone: &#x27;green&#x27;, name: &#x27;Scrum Master Course&#x27;, desc: &#x27;Master Scrum methodology and boost your career.&#x27;, logo: &#x27;Scrum Master&#x27;, link: &#x27;scrum&#x27; },
+  ],
+  enquiryCourses: [&#x27;PgMP Course&#x27;, &#x27;Scrum Master Course&#x27;, &#x27;Digital Marketing Course&#x27;, &#x27;SEO Course&#x27;],
+};
+
+const blogs = [
+  { slug: &#x27;project-management-certificate-vs-degree&#x27;, title: &#x27;Project Management Certificate vs Degree&#x27;, emoji: &#x27;🎓&#x27;, mins: 6,
+    excerpt: &#x27;Which is right for you: a short certificate or a full degree? Compare fees, duration, focus and careers.&#x27;,
+    keywords: [&#x27;graduate certificate in project management&#x27;, &#x27;master of project management&#x27;, &#x27;project management degree online&#x27;],
+    body: [&#x27;A project management certificate is a short, skill-focused programme, usually completed in 3 to 6 months. It suits people who want to learn specific skills such as PgMP or Scrum and move into a role faster.&#x27;,
+      &#x27;A degree takes 1 to 2 years and gives in-depth knowledge of planning, budgeting, leadership and strategy. It suits learners who want a wider career scope and are ready to invest more time and money.&#x27;,
+      &#x27;On cost, certificates are roughly ₹20,000 to ₹1,00,000 and degrees roughly ₹50,000 to ₹2,50,000. If you are comparing a graduate certificate in project management with a master of project management, look at duration, fees and the roles each one leads to.&#x27;,
+      &#x27;Not sure which one fits? Start with a certificate to enter the field quickly, and add a degree later if you need a wider career scope.&#x27;] },
+  { slug: &#x27;project-management-career-roadmap&#x27;, title: &#x27;Project Management Career Roadmap&#x27;, emoji: &#x27;🗺️&#x27;, mins: 5,
+    excerpt: &#x27;A simple step-by-step path from project coordinator to program manager.&#x27;,
+    keywords: [&#x27;project coordinator jobs&#x27;, &#x27;project management jobs&#x27;, &#x27;project engineer jobs&#x27;],
+    body: [&#x27;Step 1: Learn the basics of planning, scheduling, budgeting and communication. These are the foundation of every project management role.&#x27;,
+      &#x27;Step 2: Start in an entry role such as project coordinator or project engineer. Project coordinator and project engineer jobs are common starting points and let you learn on real projects.&#x27;,
+      &#x27;Step 3: Add a certification such as Scrum Master or PgMP to prove your skills and move into project manager roles.&#x27;,
+      &#x27;Step 4: Grow into program manager roles, where you oversee multiple projects and strategies.&#x27;] },
+  { slug: &#x27;project-manager-salary-in-india&#x27;, title: &#x27;Project Manager Salary in India&#x27;, emoji: &#x27;💰&#x27;, mins: 4,
+    excerpt: &#x27;Salary ranges for project managers, scrum masters and program managers.&#x27;,
+    keywords: [&#x27;project engineer salary&#x27;, &#x27;project management jobs&#x27;],
+    body: [&#x27;Earnings in project management can grow significantly with the right skills and certification.&#x27;,
+      &#x27;Approximate yearly salary ranges: Project Manager ₹8L – ₹20L PA, Scrum Master ₹10L – ₹25L PA and Program Manager ₹15L – ₹35L PA.&#x27;,
+      &#x27;Your skills, certification and experience decide where you land in the range. Roles such as project engineer and project coordinator are good entry points before moving up.&#x27;] },
+  { slug: &#x27;how-to-become-a-scrum-master&#x27;, title: &#x27;How to Become a Scrum Master&#x27;, emoji: &#x27;🔄&#x27;, mins: 5,
+    excerpt: &#x27;What a Scrum Master does and the steps to become one.&#x27;,
+    keywords: [&#x27;scrum master course&#x27;, &#x27;project management jobs&#x27;],
+    body: [&#x27;A Scrum Master manages agile teams and improves delivery. The role is about removing blockers and helping the team follow Scrum methodology.&#x27;,
+      &#x27;To get started, learn Scrum methodology, practise it on small team projects, and earn a Scrum Master certification.&#x27;,
+      &#x27;A Scrum Master earns roughly ₹10L – ₹25L PA. The Scrum Master Course at Uncodemy is a good place to begin.&#x27;] },
+  { slug: &#x27;online-project-management-degree&#x27;, title: &#x27;Online Project Management Degree&#x27;, emoji: &#x27;💻&#x27;, mins: 5,
+    excerpt: &#x27;Thinking about a master of project management online? Know what to check first.&#x27;,
+    keywords: [&#x27;masters in project management online&#x27;, &#x27;master of project management online&#x27;, &#x27;online project management degree&#x27;, &#x27;project management degree online&#x27;],
+    body: [&#x27;Many learners search for a master of project management online or a masters in project management online because it fits around work and study.&#x27;,
+      &#x27;Before you choose an online project management degree, check the duration (usually 1 to 2 years), the total fees, the flexibility of classes and what roles it prepares you for.&#x27;,
+      &#x27;If you want faster, skill-based results, compare it with a certificate such as PgMP or Scrum Master, which takes about 3 to 6 months.&#x27;] },
+].map((b, i) =&gt; ({ ...b, order: i + 1 }));
+
+async function seed() {
+  await Promise.all([Guide.deleteMany({}), Blog.deleteMany({})]);
+  await Guide.create(guide); await Blog.insertMany(blogs);
+  console.log(&#x27;Seeded guide + &#x27; + blogs.length + &#x27; blogs&#x27;);
+}
+module.exports = seed;
+if (require.main === module) mongoose.connect(process.env.MONGO_URI).then(seed).then(() =&gt; process.exit(0)).catch((e) =&gt; { console.error(e); process.exit(1); });
+</code></pre></section>
+<section class="file" id="f7"><div class="fh"><div><h3>client/package.json</h3><p>Client dependencies</p></div><button onclick="cp(7)">Copy</button></div><pre><code id="c7">{
+  &quot;name&quot;: &quot;pm-guide-client&quot;,
+  &quot;private&quot;: true,
+  &quot;version&quot;: &quot;1.0.0&quot;,
+  &quot;type&quot;: &quot;module&quot;,
+  &quot;scripts&quot;: { &quot;dev&quot;: &quot;vite&quot;, &quot;build&quot;: &quot;vite build&quot;, &quot;preview&quot;: &quot;vite preview&quot; },
+  &quot;dependencies&quot;: { &quot;lucide-react&quot;: &quot;^0.383.0&quot;, &quot;react&quot;: &quot;^18.3.1&quot;, &quot;react-dom&quot;: &quot;^18.3.1&quot;, &quot;react-router-dom&quot;: &quot;^6.23.1&quot; },
+  &quot;devDependencies&quot;: { &quot;@vitejs/plugin-react&quot;: &quot;^4.3.1&quot;, &quot;vite&quot;: &quot;^5.3.1&quot; }
+}
+</code></pre></section>
+<section class="file" id="f8"><div class="fh"><div><h3>client/.env.example</h3><p>Client env template</p></div><button onclick="cp(8)">Copy</button></div><pre><code id="c8">VITE_API_URL=/api
+</code></pre></section>
+<section class="file" id="f9"><div class="fh"><div><h3>client/vite.config.js</h3><p>Vite config with /api proxy</p></div><button onclick="cp(9)">Copy</button></div><pre><code id="c9">import { defineConfig } from &#x27;vite&#x27;;
+import react from &#x27;@vitejs/plugin-react&#x27;;
+// /api calls are forwarded to the backend, so no CORS or port problems
+export default defineConfig({ plugins: [react()], server: { port: 5173, proxy: { &#x27;/api&#x27;: &#x27;http://localhost:5000&#x27; } } });
+</code></pre></section>
+<section class="file" id="f10"><div class="fh"><div><h3>client/index.html</h3><p>HTML entry + SEO meta</p></div><button onclick="cp(10)">Copy</button></div><pre><code id="c10">&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+  &lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot; /&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot; /&gt;
+    &lt;title&gt;Project Management Certificate vs Degree – Career Guide&lt;/title&gt;
+    &lt;meta name=&quot;description&quot; content=&quot;Project Management Certificate vs Degree: key differences, career opportunities, salary insights and the best courses from Uncodemy.&quot; /&gt;
+    &lt;meta name=&quot;keywords&quot; content=&quot;graduate certificate in project management, master of project management, masters in project management online, master of project management online, project management degree online, online project management degree&quot; /&gt;
+    &lt;link rel=&quot;preconnect&quot; href=&quot;https://fonts.googleapis.com&quot; /&gt;
+    &lt;link href=&quot;https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&amp;display=swap&quot; rel=&quot;stylesheet&quot; /&gt;
+  &lt;/head&gt;
+  &lt;body&gt;&lt;div id=&quot;root&quot;&gt;&lt;/div&gt;&lt;script type=&quot;module&quot; src=&quot;/src/main.jsx&quot;&gt;&lt;/script&gt;&lt;/body&gt;
+&lt;/html&gt;
+</code></pre></section>
+<section class="file" id="f11"><div class="fh"><div><h3>client/src/main.jsx</h3><p>React entry</p></div><button onclick="cp(11)">Copy</button></div><pre><code id="c11">import React from &#x27;react&#x27;;
+import { createRoot } from &#x27;react-dom/client&#x27;;
+import { BrowserRouter } from &#x27;react-router-dom&#x27;;
+import App from &#x27;./App.jsx&#x27;;
+import &#x27;./styles.css&#x27;;
+createRoot(document.getElementById(&#x27;root&#x27;)).render(&lt;BrowserRouter&gt;&lt;App /&gt;&lt;/BrowserRouter&gt;);
+</code></pre></section>
+<section class="file" id="f12"><div class="fh"><div><h3>client/src/App.jsx</h3><p>Routes</p></div><button onclick="cp(12)">Copy</button></div><pre><code id="c12">import { Navigate, Route, Routes } from &#x27;react-router-dom&#x27;;
+import Layout from &#x27;./components/Layout.jsx&#x27;;
+import Home from &#x27;./pages/Home.jsx&#x27;;
+import Blogs from &#x27;./pages/Blogs.jsx&#x27;;
+import BlogPost from &#x27;./pages/BlogPost.jsx&#x27;;
+export default function App() {
+  return (
+    &lt;Routes&gt;
+      &lt;Route element={&lt;Layout /&gt;}&gt;
+        &lt;Route path=&quot;/&quot; element={&lt;Home /&gt;} /&gt;
+        &lt;Route path=&quot;/blogs&quot; element={&lt;Blogs /&gt;} /&gt;
+        &lt;Route path=&quot;/blog/:slug&quot; element={&lt;BlogPost /&gt;} /&gt;
+        &lt;Route path=&quot;*&quot; element={&lt;Navigate to=&quot;/&quot; replace /&gt;} /&gt;
+      &lt;/Route&gt;
+    &lt;/Routes&gt;
+  );
+}
+</code></pre></section>
+<section class="file" id="f13"><div class="fh"><div><h3>client/src/api.js</h3><p>fetch helpers, useGet, useSEO</p></div><button onclick="cp(13)">Copy</button></div><pre><code id="c13">import { useEffect, useState } from &#x27;react&#x27;;
+const BASE = import.meta.env.VITE_API_URL || &#x27;/api&#x27;;
+const parse = async (r) =&gt; { const d = await r.json().catch(() =&gt; ({})); if (!r.ok) throw new Error(d.message || &#x27;Request failed&#x27;); return d; };
+export const get = (p) =&gt; fetch(BASE + p).then(parse);
+export const post = (p, body) =&gt; fetch(BASE + p, { method: &#x27;POST&#x27;, headers: { &#x27;Content-Type&#x27;: &#x27;application/json&#x27; }, body: JSON.stringify(body) }).then(parse);
+export function useGet(path) {
+  const [d, setD] = useState(null), [err, setErr] = useState(&#x27;&#x27;);
+  useEffect(() =&gt; { let on = true; setD(null); get(path).then((x) =&gt; on &amp;&amp; setD(x)).catch((e) =&gt; on &amp;&amp; setErr(e.message + &#x27; (is the backend running?)&#x27;)); return () =&gt; { on = false; }; }, [path]);
+  return { d, err };
+}
+export function useSEO(title, desc, keywords) {
+  useEffect(() =&gt; {
+    document.title = title;
+    const set = (n, v) =&gt; { const m = document.querySelector(`meta[name=${n}]`); if (m &amp;&amp; v) m.content = v; };
+    set(&#x27;description&#x27;, desc); set(&#x27;keywords&#x27;, keywords);
+  }, [title, desc, keywords]);
+}
+</code></pre></section>
+<section class="file" id="f14"><div class="fh"><div><h3>client/src/config.js</h3><p>Course links</p></div><button onclick="cp(14)">Copy</button></div><pre><code id="c14">// Course links. Replace the pgmp / scrum values with the exact Uncodemy course page URLs.
+export const LINKS = {
+  home: &#x27;https://uncodemy.com/&#x27;,
+  dm: &#x27;https://uncodemy.com/course/digital-marketing-training-course&#x27;,
+  seo: &#x27;https://uncodemy.com/course/seo-training-course&#x27;,
+  pgmp: &#x27;https://uncodemy.com/&#x27;,
+  scrum: &#x27;https://uncodemy.com/&#x27;,
+};
+</code></pre></section>
+<section class="file" id="f15"><div class="fh"><div><h3>client/src/components/Layout.jsx</h3><p>Navbar + CTA layout</p></div><button onclick="cp(15)">Copy</button></div><pre><code id="c15">import { useEffect, useState } from &#x27;react&#x27;;
+import { Link, Outlet, useLocation, useNavigate } from &#x27;react-router-dom&#x27;;
+import { ArrowRight, ChevronDown, Search } from &#x27;lucide-react&#x27;;
+import { LINKS } from &#x27;../config.js&#x27;;
+
+function Navbar() {
+  const nav = useNavigate();
+  const [q, setQ] = useState(&#x27;&#x27;);
+  const ext = { target: &#x27;_blank&#x27;, rel: &#x27;noreferrer&#x27; };
+  return (
+    &lt;header className=&quot;nav&quot;&gt;&lt;div className=&quot;wrap nav-in&quot;&gt;
+      &lt;Link to=&quot;/&quot; className=&quot;logo&quot;&gt;&lt;span className=&quot;uc&quot;&gt;&lt;i&gt;U&lt;/i&gt;&lt;i&gt;C&lt;/i&gt;&lt;/span&gt;Uncodemy&lt;/Link&gt;
+      &lt;nav className=&quot;links&quot;&gt;
+        &lt;div className=&quot;dd&quot;&gt;&lt;span&gt;Courses &lt;ChevronDown size={14} /&gt;&lt;/span&gt;
+          &lt;div className=&quot;ddm&quot;&gt;
+            &lt;a href={LINKS.dm} {...ext}&gt;Digital Marketing Course&lt;/a&gt;&lt;a href={LINKS.seo} {...ext}&gt;SEO Course&lt;/a&gt;
+            &lt;a href={LINKS.pgmp} {...ext}&gt;PgMP Course&lt;/a&gt;&lt;a href={LINKS.scrum} {...ext}&gt;Scrum Master Course&lt;/a&gt;
+          &lt;/div&gt;&lt;/div&gt;
+        &lt;Link to=&quot;/blogs&quot;&gt;Blogs&lt;/Link&gt;&lt;Link to=&quot;/&quot;&gt;Career Guide&lt;/Link&gt;&lt;a href={LINKS.home} {...ext}&gt;About Us&lt;/a&gt;
+      &lt;/nav&gt;
+      &lt;form className=&quot;sbox&quot; onSubmit={(e) =&gt; { e.preventDefault(); nav(&#x27;/blogs?q=&#x27; + encodeURIComponent(q.trim())); }}&gt;
+        &lt;input value={q} onChange={(e) =&gt; setQ(e.target.value)} placeholder=&quot;Search courses &amp; blogs...&quot; /&gt;
+        &lt;button aria-label=&quot;Search&quot;&gt;&lt;Search size={18} /&gt;&lt;/button&gt;
+      &lt;/form&gt;
+      &lt;Link to=&quot;/#enquiry&quot; className=&quot;btn&quot;&gt;Enroll Now &lt;ArrowRight size={16} /&gt;&lt;/Link&gt;
+    &lt;/div&gt;&lt;/header&gt;
+  );
+}
+
+export default function Layout() {
+  const { pathname, hash, key } = useLocation();
+  useEffect(() =&gt; {
+    if (!hash) { window.scrollTo(0, 0); return; }
+    const t = setTimeout(() =&gt; document.querySelector(hash)?.scrollIntoView({ behavior: &#x27;smooth&#x27; }), 150);
+    return () =&gt; clearTimeout(t);
+  }, [pathname, hash, key]);
+  return (
+    &lt;&gt;
+      &lt;Navbar /&gt;
+      &lt;Outlet /&gt;
+      &lt;section className=&quot;cta&quot;&gt;&lt;div className=&quot;wrap cta-in&quot;&gt;
+        &lt;span className=&quot;rocket&quot;&gt;🚀&lt;/span&gt;
+        &lt;div&gt;&lt;h2&gt;Ready to Build a Successful Career in Project Management?&lt;/h2&gt;&lt;p&gt;Explore our courses today and take the next step towards your goals.&lt;/p&gt;&lt;/div&gt;
+        &lt;Link to=&quot;/#enquiry&quot; className=&quot;btn orange lg&quot;&gt;Enroll Now &lt;ArrowRight size={18} /&gt;&lt;/Link&gt;
+      &lt;/div&gt;&lt;/section&gt;
+    &lt;/&gt;
+  );
+}
+</code></pre></section>
+<section class="file" id="f16"><div class="fh"><div><h3>client/src/components/EnquiryForm.jsx</h3><p>Enquiry form</p></div><button onclick="cp(16)">Copy</button></div><pre><code id="c16">import { useState } from &#x27;react&#x27;;
+import { ArrowRight, GraduationCap, Mail, Phone, Send, ShieldCheck, User } from &#x27;lucide-react&#x27;;
+import { post } from &#x27;../api.js&#x27;;
+
+export default function EnquiryForm({ courses = [] }) {
+  const [f, setF] = useState({ name: &#x27;&#x27;, email: &#x27;&#x27;, phone: &#x27;&#x27;, course: &#x27;&#x27; });
+  const [msg, setMsg] = useState(null), [busy, setBusy] = useState(false);
+  const set = (k) =&gt; (e) =&gt; setF({ ...f, [k]: e.target.value });
+  const submit = async (e) =&gt; {
+    e.preventDefault(); setBusy(true); setMsg(null);
+    try { const r = await post(&#x27;/enquiries&#x27;, f); setMsg({ ok: true, t: r.message }); setF({ name: &#x27;&#x27;, email: &#x27;&#x27;, phone: &#x27;&#x27;, course: &#x27;&#x27; }); }
+    catch (x) { setMsg({ ok: false, t: x.message }); } finally { setBusy(false); }
+  };
+  return (
+    &lt;div className=&quot;enq&quot; id=&quot;enquiry&quot;&gt;
+      &lt;div className=&quot;enq-h&quot;&gt;&lt;Mail size={46} /&gt;&lt;div&gt;&lt;h3&gt;Course Enquiry Form&lt;/h3&gt;&lt;p&gt;Get personalized guidance on the best Project Management courses!&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;
+      &lt;form className=&quot;enq-b&quot; onSubmit={submit}&gt;
+        &lt;label&gt;&lt;User size={18} /&gt;Your Name *&lt;input value={f.name} onChange={set(&#x27;name&#x27;)} placeholder=&quot;Enter your name&quot; required /&gt;&lt;/label&gt;
+        &lt;label&gt;&lt;Mail size={18} /&gt;Your Email *&lt;input type=&quot;email&quot; value={f.email} onChange={set(&#x27;email&#x27;)} placeholder=&quot;Enter your email&quot; required /&gt;&lt;/label&gt;
+        &lt;label&gt;&lt;Phone size={18} /&gt;Your Phone Number *&lt;input value={f.phone} onChange={set(&#x27;phone&#x27;)} placeholder=&quot;Enter your phone number&quot; required /&gt;&lt;/label&gt;
+        &lt;label&gt;&lt;GraduationCap size={18} /&gt;Interested Course *
+          &lt;select value={f.course} onChange={set(&#x27;course&#x27;)} required&gt;&lt;option value=&quot;&quot;&gt;Select a course&lt;/option&gt;{courses.map((c) =&gt; &lt;option key={c}&gt;{c}&lt;/option&gt;)}&lt;/select&gt;&lt;/label&gt;
+        &lt;button className=&quot;btn lg full&quot; disabled={busy}&gt;&lt;Send size={18} /&gt;{busy ? &#x27;Sending...&#x27; : &#x27;Submit Enquiry&#x27;} &lt;ArrowRight size={18} /&gt;&lt;/button&gt;
+        {msg &amp;&amp; &lt;p className={msg.ok ? &#x27;ok&#x27; : &#x27;bad&#x27;}&gt;{msg.t}&lt;/p&gt;}
+        &lt;p className=&quot;safe&quot;&gt;&lt;ShieldCheck size={16} color=&quot;#16a34a&quot; /&gt; Your information is safe with us&lt;/p&gt;
+      &lt;/form&gt;
+    &lt;/div&gt;
+  );
+}
+</code></pre></section>
+<section class="file" id="f17"><div class="fh"><div><h3>client/src/pages/Home.jsx</h3><p>Guide (home) page</p></div><button onclick="cp(17)">Copy</button></div><pre><code id="c17">import { Link } from &#x27;react-router-dom&#x27;;
+import { ArrowDown, ArrowRight, BarChart3, Briefcase, Clock, Coins, Settings, Target, User } from &#x27;lucide-react&#x27;;
+import { useGet, useSEO } from &#x27;../api.js&#x27;;
+import { LINKS } from &#x27;../config.js&#x27;;
+import EnquiryForm from &#x27;../components/EnquiryForm.jsx&#x27;;
+
+const IC = { coins: Coins, clock: Clock, target: Target, briefcase: Briefcase, user: User, gear: Settings, chart: BarChart3 };
+const Icon = ({ n, s = 22 }) =&gt; { const C = IC[n] || Target; return &lt;C size={s} /&gt;; };
+
+export default function Home() {
+  const { d: g, err } = useGet(&#x27;/guide&#x27;);
+  const { d: blogs } = useGet(&#x27;/blogs&#x27;);
+  useSEO(&#x27;Project Management Certificate vs Degree – Career Guide&#x27;, &#x27;Project Management Certificate vs Degree: key differences, career opportunities, salary insights and the best Uncodemy courses.&#x27;);
+  if (err) return &lt;div className=&quot;wrap msgbox&quot;&gt;{err}&lt;/div&gt;;
+  if (!g) return &lt;div className=&quot;wrap msgbox&quot;&gt;Loading...&lt;/div&gt;;
+  return (
+    &lt;&gt;
+      &lt;section className=&quot;hero&quot;&gt;&lt;div className=&quot;wrap hero-in&quot;&gt;
+        &lt;div&gt;
+          &lt;div className=&quot;crumb&quot;&gt;&lt;Link to=&quot;/&quot;&gt;Home&lt;/Link&gt; &amp;gt; &lt;Link to=&quot;/blogs&quot;&gt;Blogs&lt;/Link&gt; &amp;gt; Project Management&lt;/div&gt;
+          &lt;h1&gt;{g.hero.title} – &lt;span&gt;{g.hero.accent}&lt;/span&gt;&lt;/h1&gt;
+          &lt;p&gt;{g.hero.text}&lt;/p&gt;
+          &lt;div className=&quot;hbtns&quot;&gt;
+            &lt;Link to=&quot;/#courses&quot; className=&quot;btn lg&quot;&gt;Explore Courses &lt;ArrowRight size={18} /&gt;&lt;/Link&gt;
+            &lt;Link to=&quot;/blog/project-management-certificate-vs-degree&quot; className=&quot;btn out lg&quot;&gt;Read Full Blog &lt;ArrowDown size={18} /&gt;&lt;/Link&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div className=&quot;art&quot;&gt;
+          &lt;div className=&quot;bub b1&quot;&gt;&lt;span&gt;🎓&lt;/span&gt;&lt;b&gt;Project Management Certificate?&lt;/b&gt;&lt;/div&gt;
+          &lt;div className=&quot;face&quot;&gt;🤔&lt;/div&gt;&lt;span className=&quot;q&quot;&gt;?&lt;/span&gt;
+          &lt;div className=&quot;bub b2&quot;&gt;&lt;span&gt;📜&lt;/span&gt;&lt;b&gt;Project Management Degree?&lt;/b&gt;&lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;&lt;/section&gt;
+
+      &lt;div className=&quot;wrap grid&quot;&gt;
+        &lt;div&gt;
+          &lt;h2 className=&quot;sec&quot;&gt;Introduction&lt;/h2&gt;&lt;p&gt;{g.intro}&lt;/p&gt;
+          &lt;h2 className=&quot;sec&quot;&gt;Certificate vs Degree Comparison&lt;/h2&gt;
+          &lt;div className=&quot;tw&quot;&gt;&lt;table className=&quot;cmp&quot;&gt;
+            &lt;thead&gt;&lt;tr&gt;&lt;th&gt;Basis&lt;/th&gt;&lt;th&gt;Certificate&lt;/th&gt;&lt;th&gt;Degree&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+            &lt;tbody&gt;{g.comparison.map((r) =&gt; (
+              &lt;tr key={r.basis}&gt;&lt;td&gt;&lt;b&gt;&lt;span className=&quot;ci&quot;&gt;&lt;Icon n={r.icon} s={20} /&gt;&lt;/span&gt;{r.basis}&lt;/b&gt;&lt;/td&gt;&lt;td&gt;{r.cert}&lt;/td&gt;&lt;td&gt;{r.degree}&lt;/td&gt;&lt;/tr&gt;))}&lt;/tbody&gt;
+          &lt;/table&gt;&lt;/div&gt;
+          &lt;h2 className=&quot;sec&quot;&gt;Career Opportunities&lt;/h2&gt;
+          &lt;p&gt;A qualification in Project Management can open doors to exciting roles:&lt;/p&gt;
+          &lt;div className=&quot;cards3&quot;&gt;{g.careers.map((c) =&gt; (
+            &lt;div className=&quot;rc&quot; key={c.title}&gt;&lt;span className=&quot;ci big&quot;&gt;&lt;Icon n={c.icon} s={30} /&gt;&lt;/span&gt;&lt;div&gt;&lt;b&gt;{c.title}&lt;/b&gt;&lt;p&gt;{c.text}&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;))}&lt;/div&gt;
+        &lt;/div&gt;
+        &lt;aside&gt;&lt;EnquiryForm courses={g.enquiryCourses} /&gt;&lt;/aside&gt;
+      &lt;/div&gt;
+
+      &lt;section className=&quot;wrap&quot;&gt;&lt;div className=&quot;salary&quot;&gt;
+        &lt;span className=&quot;bag&quot;&gt;💰&lt;/span&gt;
+        &lt;div&gt;&lt;h2&gt;Salary Guide&lt;/h2&gt;&lt;p&gt;{g.salary.text}&lt;/p&gt;
+          &lt;p className=&quot;sal&quot;&gt;{g.salary.items.map(([r, v], i) =&gt; &lt;span key={r}&gt;&lt;b&gt;{r}: {v}&lt;/b&gt;{i &lt; g.salary.items.length - 1 &amp;&amp; &lt;em&gt; | &lt;/em&gt;}&lt;/span&gt;)}&lt;/p&gt;&lt;/div&gt;
+        &lt;div className=&quot;bars&quot;&gt;&lt;i /&gt;&lt;i /&gt;&lt;i /&gt;&lt;i /&gt;&lt;/div&gt;
+      &lt;/div&gt;&lt;/section&gt;
+
+      &lt;section className=&quot;wrap&quot; id=&quot;courses&quot;&gt;
+        &lt;h2 className=&quot;sec&quot;&gt;Best Courses from Uncodemy&lt;/h2&gt;
+        &lt;p&gt;Explore top Project Management courses at &lt;a className=&quot;ul&quot; href={LINKS.home} target=&quot;_blank&quot; rel=&quot;noreferrer&quot;&gt;Uncodemy&lt;/a&gt; to enhance your career prospects.&lt;/p&gt;
+        &lt;div className=&quot;cards2&quot;&gt;{g.courses.map((c) =&gt; (
+          &lt;div className=&quot;course&quot; key={c.name}&gt;
+            &lt;div&gt;&lt;span className={&#x27;tag &#x27; + c.tone}&gt;{c.badge}&lt;/span&gt;&lt;h3&gt;{c.name}&lt;/h3&gt;&lt;p&gt;{c.desc}&lt;/p&gt;
+              &lt;a className=&quot;btn sm&quot; href={LINKS[c.link] || LINKS.home} target=&quot;_blank&quot; rel=&quot;noreferrer&quot;&gt;Know More &lt;ArrowRight size={14} /&gt;&lt;/a&gt;&lt;/div&gt;
+            &lt;div className={&#x27;logo-&#x27; + c.link}&gt;{c.logo}&lt;/div&gt;
+          &lt;/div&gt;))}&lt;/div&gt;
+      &lt;/section&gt;
+
+      &lt;section className=&quot;wrap related&quot;&gt;
+        &lt;div className=&quot;rel-h&quot;&gt;&lt;h2 className=&quot;sec&quot;&gt;Related Blogs&lt;/h2&gt;&lt;Link to=&quot;/blogs&quot; className=&quot;va&quot;&gt;View All Blogs &lt;ArrowRight size={14} /&gt;&lt;/Link&gt;&lt;/div&gt;
+        &lt;div className=&quot;cards4&quot;&gt;{(blogs || []).slice(0, 4).map((b) =&gt; (
+          &lt;Link to={&#x27;/blog/&#x27; + b.slug} className=&quot;bc&quot; key={b.slug}&gt;&lt;div className={&#x27;thumb t&#x27; + b.order}&gt;{b.emoji}&lt;/div&gt;&lt;b&gt;{b.title}&lt;/b&gt;&lt;/Link&gt;))}&lt;/div&gt;
+      &lt;/section&gt;
+    &lt;/&gt;
+  );
+}
+</code></pre></section>
+<section class="file" id="f18"><div class="fh"><div><h3>client/src/pages/Blogs.jsx</h3><p>Blog list + search</p></div><button onclick="cp(18)">Copy</button></div><pre><code id="c18">import { Link, useSearchParams } from &#x27;react-router-dom&#x27;;
+import { useGet, useSEO } from &#x27;../api.js&#x27;;
+
+export default function Blogs() {
+  const [sp] = useSearchParams();
+  const q = sp.get(&#x27;q&#x27;) || &#x27;&#x27;;
+  const { d, err } = useGet(&#x27;/blogs?q=&#x27; + encodeURIComponent(q));
+  useSEO(&#x27;Project Management Blogs – Uncodemy&#x27;, &#x27;Project management career blogs: certificate vs degree, roadmap, salary and Scrum Master.&#x27;);
+  return (
+    &lt;div className=&quot;wrap page&quot;&gt;
+      &lt;div className=&quot;crumb&quot;&gt;&lt;Link to=&quot;/&quot;&gt;Home&lt;/Link&gt; &amp;gt; Blogs&lt;/div&gt;
+      &lt;h1 className=&quot;h1&quot;&gt;{q ? `Search results for “${q}”` : &#x27;Project Management Blogs&#x27;}&lt;/h1&gt;
+      {err &amp;&amp; &lt;div className=&quot;msgbox&quot;&gt;{err}&lt;/div&gt;}
+      {d &amp;&amp; d.length === 0 &amp;&amp; &lt;div className=&quot;msgbox&quot;&gt;No blogs found. Try “salary” or “degree”.&lt;/div&gt;}
+      &lt;div className=&quot;cards4 list&quot;&gt;{(d || []).map((b) =&gt; (
+        &lt;Link to={&#x27;/blog/&#x27; + b.slug} className=&quot;bc&quot; key={b.slug}&gt;
+          &lt;div className={&#x27;thumb t&#x27; + b.order}&gt;{b.emoji}&lt;/div&gt;&lt;b&gt;{b.title}&lt;/b&gt;&lt;p&gt;{b.excerpt}&lt;/p&gt;&lt;small&gt;{b.mins} min read&lt;/small&gt;
+        &lt;/Link&gt;))}&lt;/div&gt;
+    &lt;/div&gt;
+  );
+}
+</code></pre></section>
+<section class="file" id="f19"><div class="fh"><div><h3>client/src/pages/BlogPost.jsx</h3><p>Single blog page</p></div><button onclick="cp(19)">Copy</button></div><pre><code id="c19">import { Link, useParams } from &#x27;react-router-dom&#x27;;
+import { ArrowRight } from &#x27;lucide-react&#x27;;
+import { useGet, useSEO } from &#x27;../api.js&#x27;;
+import { LINKS } from &#x27;../config.js&#x27;;
+import EnquiryForm from &#x27;../components/EnquiryForm.jsx&#x27;;
+
+export default function BlogPost() {
+  const { slug } = useParams();
+  const { d: b, err } = useGet(&#x27;/blogs/&#x27; + slug);
+  const { d: g } = useGet(&#x27;/guide&#x27;);
+  useSEO(b ? b.title + &#x27; – Career Guide&#x27; : &#x27;Blog&#x27;, b?.excerpt, b?.keywords?.join(&#x27;, &#x27;));
+  if (err) return &lt;div className=&quot;wrap msgbox&quot;&gt;{err} &lt;Link to=&quot;/blogs&quot;&gt;Back to blogs&lt;/Link&gt;&lt;/div&gt;;
+  if (!b) return &lt;div className=&quot;wrap msgbox&quot;&gt;Loading...&lt;/div&gt;;
+  return (
+    &lt;div className=&quot;wrap page grid&quot;&gt;
+      &lt;article&gt;
+        &lt;div className=&quot;crumb&quot;&gt;&lt;Link to=&quot;/&quot;&gt;Home&lt;/Link&gt; &amp;gt; &lt;Link to=&quot;/blogs&quot;&gt;Blogs&lt;/Link&gt; &amp;gt; {b.title}&lt;/div&gt;
+        &lt;h1 className=&quot;h1&quot;&gt;{b.title} – &lt;span className=&quot;acc&quot;&gt;Career Guide&lt;/span&gt;&lt;/h1&gt;
+        &lt;p className=&quot;meta&quot;&gt;By &lt;b&gt;{b.author}&lt;/b&gt; · {b.mins} min read&lt;/p&gt;
+        &lt;div className=&quot;chips&quot;&gt;{b.keywords.map((k) =&gt; &lt;span key={k}&gt;{k}&lt;/span&gt;)}&lt;/div&gt;
+        {b.body.map((p, i) =&gt; &lt;p className=&quot;post&quot; key={i}&gt;{p}&lt;/p&gt;)}
+        &lt;div className=&quot;links-box&quot;&gt;&lt;b&gt;Explore related courses&lt;/b&gt;
+          &lt;a href={LINKS.pgmp} target=&quot;_blank&quot; rel=&quot;noreferrer&quot;&gt;PgMP Course &lt;ArrowRight size={14} /&gt;&lt;/a&gt;
+          &lt;a href={LINKS.scrum} target=&quot;_blank&quot; rel=&quot;noreferrer&quot;&gt;Scrum Master Course &lt;ArrowRight size={14} /&gt;&lt;/a&gt;&lt;/div&gt;
+      &lt;/article&gt;
+      &lt;aside&gt;{g &amp;&amp; &lt;EnquiryForm courses={g.enquiryCourses} /&gt;}&lt;/aside&gt;
+    &lt;/div&gt;
+  );
+}
+</code></pre></section>
+<section class="file" id="f20"><div class="fh"><div><h3>client/src/styles.css</h3><p>All styling</p></div><button onclick="cp(20)">Copy</button></div><pre><code id="c20">:root{--blue:#1456e8;--navy:#0b2260;--txt:#16224a;--mut:#4a5578;--line:#dbe6fb;--bg:#eef4ff;--orange:#f97316}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:&#x27;Poppins&#x27;,system-ui,sans-serif;color:var(--txt);background:#fff;line-height:1.55}
+a{color:inherit;text-decoration:none}button{font-family:inherit;border:0;cursor:pointer}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+p{color:var(--mut);font-size:15px}
+/* nav */
+.nav{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;gap:26px;height:62px}
+.logo{display:flex;align-items:center;gap:8px;font-size:26px;font-weight:800;color:var(--navy)}
+.uc{display:flex}.uc i{font-style:normal;color:#fff;font-size:17px;width:26px;height:30px;display:grid;place-items:center;background:var(--navy)}.uc i+i{background:var(--orange)}
+.links{display:flex;gap:24px;font-size:13px;font-weight:600;color:var(--navy);margin-right:auto}
+.links&gt;a:hover,.dd&gt;span:hover{color:var(--blue)}.dd{position:relative}.dd&gt;span{display:flex;align-items:center;gap:3px;cursor:pointer}
+.ddm{display:none;position:absolute;top:24px;left:-10px;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 26px rgba(20,86,232,.15);min-width:210px;padding:6px}
+.dd:hover .ddm{display:block}.ddm a{display:block;padding:9px 12px;border-radius:7px;font-weight:500}.ddm a:hover{background:var(--bg)}
+.sbox{display:flex;border:1.5px solid #b9cdf7;border-radius:30px;padding:4px 6px 4px 16px;width:250px}
+.sbox input{border:0;outline:0;width:100%;font:inherit;font-size:12.5px}.sbox button{background:none;color:var(--navy)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--blue);color:#fff;font-weight:700;font-size:14px;padding:10px 20px;border-radius:30px;transition:.2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(20,86,232,.35)}.btn.lg{padding:13px 26px;font-size:15px}.btn.sm{padding:6px 16px;font-size:12.5px}
+.btn.out{background:#fff;color:var(--blue);border:2px solid var(--blue)}.btn.orange{background:var(--orange)}.btn.full{width:100%;border-radius:12px}
+/* hero */
+.hero{background:linear-gradient(120deg,#fff 0%,#eaf2ff 55%,#cfe1ff);overflow:hidden}
+.hero-in{display:grid;grid-template-columns:1.1fr 1fr;gap:20px;align-items:center;padding-top:26px;padding-bottom:30px}
+.crumb{font-size:12.5px;color:var(--mut);margin-bottom:14px}.crumb a:hover{color:var(--blue)}
+.hero h1,.h1{font-size:clamp(28px,4.4vw,44px);font-weight:800;line-height:1.12;color:var(--navy)}.hero h1 span,.acc{color:var(--blue)}
+.hero p{font-size:16.5px;margin:18px 0 24px;color:var(--txt)}.hbtns{display:flex;gap:14px;flex-wrap:wrap}
+.art{position:relative;height:300px}.face{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:200px;height:200px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#9ec2ff);display:grid;place-items:center;font-size:100px;box-shadow:0 20px 40px rgba(20,86,232,.25)}
+.q{position:absolute;right:30%;top:0;font-size:56px;font-weight:800;color:var(--navy)}
+.bub{position:absolute;background:#fff;border-radius:16px;padding:14px 16px;width:170px;box-shadow:0 12px 30px rgba(20,86,232,.2);color:var(--navy);font-size:15px;line-height:1.25;transition:.3s}
+.bub span{font-size:30px;display:block}.b1{left:0;top:10px;transform:rotate(-8deg)}.b2{right:0;top:38px;transform:rotate(8deg)}.bub:hover{transform:rotate(0) scale(1.05)}
+/* layout */
+.grid{display:grid;grid-template-columns:1fr 360px;gap:30px;align-items:start;padding-top:22px;padding-bottom:10px}
+.sec{font-size:24px;font-weight:700;color:var(--navy);border-left:4px solid var(--blue);padding-left:12px;margin:22px 0 10px;line-height:1.2}
+.tw{overflow-x:auto;border:1px solid #c9d8f5;border-radius:10px}.cmp{width:100%;border-collapse:collapse;font-size:14px}
+.cmp th{background:var(--navy);color:#fff;text-align:left;padding:10px 12px}.cmp td{padding:10px 12px;border-top:1px solid var(--line)}.cmp tbody tr:hover{background:var(--bg)}
+.ci{display:inline-grid;place-items:center;width:32px;height:32px;margin-right:10px;color:var(--blue);vertical-align:middle}.ci.big{width:52px;height:52px;margin:0 12px 0 0;flex-shrink:0}
+.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
+.rc{display:flex;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px;transition:.25s}.rc:hover{transform:translateY(-5px);box-shadow:0 12px 26px rgba(20,86,232,.18)}
+.rc b{color:var(--navy);font-size:16px}.rc p{font-size:12.5px;line-height:1.35;margin-top:2px}
+/* enquiry */
+.enq{border-radius:20px;border:3px solid var(--navy);overflow:hidden;background:#fff;position:sticky;top:76px;scroll-margin-top:80px}
+.enq-h{background:var(--navy);color:#fff;display:flex;gap:14px;align-items:center;padding:20px}.enq-h h3{font-size:22px;line-height:1.15}.enq-h p{color:#cfe0ff;font-size:13px;margin-top:6px;line-height:1.35}
+.enq-b{padding:16px 20px 18px;display:flex;flex-direction:column;gap:12px;border-radius:14px 14px 0 0;margin-top:-6px;background:#fff}
+.enq-b label{display:block;font-size:13.5px;font-weight:500;color:var(--navy);position:relative;padding-left:30px}.enq-b label&gt;svg{position:absolute;left:0;top:2px;color:var(--navy)}
+.enq-b input,.enq-b select{display:block;width:100%;margin-top:4px;padding:9px 12px;border:1px solid #cfdbf3;border-radius:8px;background:#f6f9ff;font:inherit;font-size:13.5px;outline:0;margin-left:-30px;width:calc(100% + 30px)}
+.enq-b input:focus,.enq-b select:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(20,86,232,.15)}
+.safe{text-align:center;font-size:12.5px;display:flex;gap:6px;align-items:center;justify-content:center}.ok{color:#15803d;font-weight:600;text-align:center}.bad{color:#b91c1c;font-weight:600;text-align:center}
+/* salary */
+.salary{display:flex;align-items:center;gap:22px;background:linear-gradient(90deg,#e7f0ff,#cfe1ff);border-radius:14px;padding:20px 26px;margin:26px 0;border:1px solid var(--line)}
+.bag{font-size:54px}.salary h2{font-size:22px;color:var(--navy)}.salary p{font-size:13.5px;color:var(--txt)}.sal{margin-top:8px;font-size:13px}.sal em{font-style:normal;margin:0 6px}
+.bars{display:flex;align-items:flex-end;gap:6px;height:80px;margin-left:auto}.bars i{width:26px;background:var(--blue);border-radius:3px 3px 0 0}.bars i:nth-child(1){height:25%}.bars i:nth-child(2){height:50%}.bars i:nth-child(3){height:75%}.bars i:nth-child(4){height:100%}
+/* courses */
+.cards2{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:14px}
+.course{display:flex;justify-content:space-between;align-items:center;gap:12px;border:1px solid var(--line);border-radius:14px;padding:18px 22px;box-shadow:0 4px 14px rgba(20,86,232,.07);transition:.25s}.course:hover{transform:translateY(-5px);box-shadow:0 14px 30px rgba(20,86,232,.2)}
+.course h3{font-size:19px;color:var(--navy);margin:8px 0 2px}.course p{font-size:13px;margin-bottom:10px}
+.tag{display:inline-block;color:#fff;font-size:11.5px;font-weight:600;padding:2px 12px;border-radius:20px}.tag.orange{background:var(--orange)}.tag.green{background:#16a34a}
+.logo-pgmp{font-size:38px;font-weight:800;color:#3b2a8f;letter-spacing:-1px}.logo-scrum{font-size:26px;font-weight:800;color:var(--blue);line-height:1.1;text-align:right;max-width:110px}
+.ul{text-decoration:underline;color:var(--orange)}
+/* blogs */
+.related{padding-bottom:36px}.rel-h{display:flex;justify-content:space-between;align-items:center;margin-top:10px}.va{color:var(--blue);font-size:13px;font-weight:600;display:flex;gap:4px;align-items:center}
+.cards4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:12px}.cards4.list{margin-top:22px}
+.bc{display:block;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;transition:.25s}.bc:hover{transform:translateY(-6px);box-shadow:0 14px 28px rgba(20,86,232,.2)}
+.bc&gt;b{display:block;padding:12px 14px 14px;font-size:15px;color:var(--navy);line-height:1.3}.bc p{padding:0 14px;font-size:12.5px}.bc small{display:block;padding:8px 14px 14px;color:var(--blue);font-weight:600}
+.thumb{height:104px;display:grid;place-items:center;font-size:48px}.t1{background:linear-gradient(135deg,#d9e8ff,#9ec2ff)}.t2{background:linear-gradient(135deg,#ffe9b8,#ffc56b)}.t3{background:linear-gradient(135deg,#d6ecff,#8cc4ff)}.t4{background:linear-gradient(135deg,#e3f7e4,#a8dfae)}.t5{background:linear-gradient(135deg,#eadcff,#c3a4ff)}
+/* pages */
+.page{padding-top:26px;padding-bottom:40px}.meta{margin:10px 0 12px;font-size:14px}.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}.chips span{background:var(--bg);color:var(--blue);border-radius:20px;padding:3px 12px;font-size:12px;font-weight:600}
+.post{font-size:16.5px;color:var(--txt);margin:14px 0}.links-box{margin-top:24px;background:var(--bg);border-radius:12px;padding:16px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}.links-box a{display:inline-flex;align-items:center;gap:6px;background:var(--blue);color:#fff;font-weight:600;font-size:13px;border-radius:20px;padding:7px 16px}
+.msgbox{padding:40px 22px;text-align:center;color:var(--mut)}
+/* cta */
+.cta{background:linear-gradient(90deg,#0b2260,#12388f);color:#fff;margin-top:6px}.cta-in{display:flex;align-items:center;gap:22px;padding-top:34px;padding-bottom:34px}.cta-in div{flex:1}
+.cta h2{font-size:24px}.cta p{color:#cfe0ff;margin-top:4px}.rocket{font-size:56px}
+@media(max-width:980px){.hero-in,.grid{grid-template-columns:1fr}.art{height:260px}.cards4{grid-template-columns:1fr 1fr}.cards3,.cards2{grid-template-columns:1fr}.links,.sbox{display:none}.enq{position:static}.salary{flex-wrap:wrap}.cta-in{flex-wrap:wrap}}
+@media(max-width:520px){.cards4{grid-template-columns:1fr}.nav-in{gap:12px}}
+</code></pre></section>
+
+</main>
+<script>
+function cp(i){var t=document.getElementById("c"+i).innerText;
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t)}else{var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();document.execCommand("copy");a.remove()}
+var b=document.querySelectorAll("button")[i];var o=b.textContent;b.textContent="Copied";setTimeout(function(){b.textContent=o},1200)}
+</script></body></html>
